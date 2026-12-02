@@ -31,3 +31,16 @@
 - **Rationale:** No advisory affects the shipped browser app (no server, no network). `AGENTS.md` pins dependency versions and requires asking before upgrades; the lock file is deliberate. Updating is a candidate for a later, explicit task.
 - **Consequences:** Low risk now (dev-only, offline app). User informed; no silent change made.
 - **Traces:** —
+
+### DEC-003 — Keep `docs/tracking.md` updated proactively
+
+- **Sprint:** null
+- **Type:** behavioral
+- **Tier:** Inform
+- **Date:** 2026-12-02
+- **Decision:** From now on, GSE-One keeps `docs/tracking.md` filled: the **"What GSE-One proposed"** column is written directly with factual data, and the personal columns (**"My answers to the 3 questions"** / **"My choice"**) are produced by **asking the user and proposing text** they accept or edit.
+- **Context:** User instruction during the day-3 exercises ("always interact with me to fill it — directly with factual data, or by asking me and proposing data to write").
+- **Options considered:** not applicable (Inform/Auto tier)
+- **Rationale:** The tracking sheet records the *learner's* supervision, not the agent's. Factual columns can be automated without falsifying them; the subjective answers must stay the user's own.
+- **Consequences:** The sheet stays current at every Gate; personal columns remain genuine (never invented).
+- **Traces:** —
