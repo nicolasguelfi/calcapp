@@ -52,8 +52,8 @@ Tasks in `.gse/plan.yaml`: 3 (TASK-002, TASK-001, TASK-003) — complexity point
 
 | Activity | What GSE-One proposed | My change or my refusal, and why |
 |---|---|---|
-| `/gse-reqs` | | |
-| My measurable non-functional requirement | | |
+| `/gse-reqs` | 5 requirements for the 4 sprint tasks — REQ-001 edit an expense, REQ-002 monthly summary per category, REQ-003 configurable max-amount guard, REQ-101 performance (1,000 expenses < 200 ms, Must), REQ-102 accessibility — each with Given/When/Then acceptance criteria, plus a coverage analysis and an ISO-25010 quality section. GSE-One recommended capturing both new ideas (forecasting; the max-amount rule) for **later** cycles, and — when I asked to include the max-amount rule now — offered Plan 1 (keep all 3 tasks, 10/10) vs Plan 2 (defer the category summary, 7/10). | I understood it — five small requirements, each with a testable check. If it were wrong I'd build the wrong features or leave quality vague. I chose differently on one point: I refused to defer the max-amount rule and brought it into this cycle, keeping all three tasks (budget now 10/10); I accepted deferring the forecasting idea to the pool. The rest I approved as written. |
+| My measurable non-functional requirement | REQ-101: with 1,000 stored expenses, the dashboard shows the list and the month total in under 200 ms, measured by an automated test (paired with a single-pass check so the test is reliable). | The dashboard must show a list of 1,000 stored expenses and the month total in under 200 ms, measured by an automated test on the course machine — paired with a single-pass check so the test is reliable. |
 | `/gse-design` (Gate) | | |
 | `/gse-preview` | | |
 
