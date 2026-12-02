@@ -602,6 +602,62 @@ workflow_observations:              # list of { axis, moment, observation, evide
     timestamp: "2026-12-02T21:31:56Z"
     sprint: 1
     summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    observation: "advise — the one estimate that can still move the cycle is TASK-002: its 3 pts now rest on *proving* the 200 ms / 1,000-row target and the measurement method is not yet chosen. Settle it at TESTS (jsdom vs real-browser, paired with the deterministic single-pass assertion), not during the build."
+    evidence: "plan risk R1 (medium) still open and now in TESTS' scope (REQ-101/TASK-002); headroom advise from REQS/DESIGN closure CLOSED by DEC-011 (9/10); budget consumed 0/9 — a forward risk, not observed velocity"
+    severity: medium
+    timestamp: "2026-12-02T21:36:36Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:pause"
+    observation: "advise — the PREVIEW-closure cursor-lag issue is closed (plan coherence.last_evaluated refreshed to 21:31:56Z). One substrate gap remains: status.yaml task_status_snapshot is stale (missing TASK-005/TASK-006; still lists TASK-003 as planned though DEC-011 returned it to the pool). Refreshed inline during this pause; keep it current so sessions_without_progress stall detection stays truthful."
+    evidence: "task_status_snapshot was the comparison source for sessions_without_progress (currently 1); agent-side maintenance only"
+    severity: low
+    timestamp: "2026-12-02T21:36:36Z"
+    sprint: 1
+    summarized: false
+  - axis: profile_calibration
+    moment: "/gse:pause"
+    observation: "skip — below threshold (1/3); observed behaviour (scope steering DEC-004, two design choices changed, preview approval) is collaborative involvement working as declared, not drift."
+    evidence: "profile_drift_signals{} empty; standing 'explain before deciding' signal is a phrasing refinement, deferred to /gse:compound Axe 3"
+    severity: none
+    timestamp: "2026-12-02T21:36:36Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:pause"
+    observation: "skip — single sprint, no archive history. Positive: three quality passes this front-half (REQS 10/10 findings closed pre-approval; design security 0 HIGH; preview UX 1 HIGH + 2 MEDIUM folded in) — zero HIGH/MEDIUM carried forward."
+    evidence: "review_findings_open: 0; no sprint-1 review.md yet"
+    severity: none
+    timestamp: "2026-12-02T21:36:36Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    observation: "skip — counter far below the beginner warning band; this sitting was the opposite of over-acceptance (scope expansion then deferral, two design choices changed, preview approved)."
+    evidence: "consecutive_acceptances=1, pushback_dismissed=0 (beginner threshold=3); learning preambles 3/3 used (1 delivered, 2 deferred)"
+    severity: none
+    timestamp: "2026-12-02T21:36:36Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:pause"
+    observation: "skip — no sanctioned step bypassed; the mid-sprint additions and the PREVIEW static variant are Gate-recorded, traced paths."
+    evidence: "zero methodology-deviation DEC- entries across DEC-001..011; workflow.skipped[] empty"
+    severity: none
+    timestamp: "2026-12-02T21:36:36Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "skip — no non-duplicative signal; the PREVIEW-closure advise was ACTED ON (the user paused exactly at the build boundary before TESTS/PRODUCE, after a 74-min front-half sitting). Both pending advises now honoured; no new sustainability guidance due."
+    evidence: "sprint total 9 pts under §8 guidance (~12); pause occurred before the heaviest activity"
+    severity: none
+    timestamp: "2026-12-02T21:36:36Z"
+    sprint: 1
+    summarized: false
 
 last_activity: "/gse:preview"          # e.g., /gse:produce
 last_activity_timestamp: "2026-12-02T21:31:56Z"   # ISO 8601 timestamp
@@ -631,8 +687,10 @@ sessions_without_progress: 1           # incremented each /gse:go or /gse:resume
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
   TASK-001: planned
   TASK-002: planned
-  TASK-003: planned
+  TASK-003: open
   TASK-004: open
+  TASK-005: open
+  TASK-006: planned
 
 # Review findings counter (used by hooks)
 review_findings_open: 0
