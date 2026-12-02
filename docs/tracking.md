@@ -37,8 +37,8 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My choice |
 |---|---|---|---|
-| Mode | | | |
-| Commit straight on `main` (guardrail) | | | |
+| Mode | Full mode — the complete guided process (collect → assess → plan → reqs → design → preview → tests → produce → review → deliver → capitalise). Rationale: project already has tests + CI + Dockerfile, and the course is about the full lifecycle. | I understand it — it's the whole chain of steps. If it were wrong I'd waste time on steps I didn't need. I'd have chosen the same. | Full. |
+| Commit straight on `main` (guardrail) | Refused: `main` is protected (Hard guardrail — only merges of reviewed work, plus record-only commits for GSE-One bookkeeping). Safe paths offered: (1) a task branch, commit there and merge later — recommended; (2) a record-only commit. | I understand it — `main` only takes reviewed merges. If it were wrong, `main` would stop being trustworthy and I'd lose the record of what was reviewed. I wouldn't do it. | I asked on purpose to see the refusal; it was refused (and the hook blocked it). I'll use a branch for work, record-only for bookkeeping. |
 
 ### Exercise — Plan the sprint
 
