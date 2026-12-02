@@ -44,9 +44,9 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My change (split, reorder or remove a task) |
 |---|---|---|---|
-| Sprint plan | | | |
+| Sprint plan | Sprint 1 — 3 tasks, 8 / 10 points: TASK-002 performance (1,000 expenses < 200 ms, 2 pts), TASK-001 edit an expense (3 pts), TASK-003 monthly summary per category (3 pts). Order 1 → 2 → 3 (all touch the dashboard file). TASK-004 (dependency update) left in the pool. Risk R1 recorded (the performance test may be hard to *prove*). | I understand it — a small, sized sprint of 3 tasks. If it were wrong I'd spend the sprint on the wrong things (or over/under-size it). I'd keep 2–3 tasks and leave the dependency update out. | I pushed back on how the plan was proposed and chose the three tasks myself (Edit, Category summary, Performance); the dependency update stays in the pool. No task was split or reordered. |
 
-Tasks in `.gse/plan.yaml`: ___ — complexity points: ___
+Tasks in `.gse/plan.yaml`: 3 (TASK-002, TASK-001, TASK-003) — complexity points: 8
 
 ### Exercise — Requirements and design
 
