@@ -310,6 +310,62 @@ workflow_observations:              # list of { axis, moment, observation, evide
     timestamp: "2026-12-02T16:41:15Z"
     sprint: 1
     summarized: false
+  - axis: profile_calibration
+    moment: "/gse:pause"
+    observation: "skip — below threshold (1/3 signals, session 1); observed initiative is engagement, not miscalibration"
+    evidence: "self-authored task selection + guardrail contest are consistent with beginner learning git discipline"
+    severity: none
+    timestamp: "2026-12-02T17:43:24Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    observation: "skip — no historical data (sprint 1 just activated, 0 produced)"
+    evidence: "needs >= 3 sprints"
+    severity: none
+    timestamp: "2026-12-02T17:43:24Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:pause"
+    observation: "skip — COLLECT/ASSESS/PLAN executed in canonical order; 0 produced is expected"
+    evidence: "no skips/re-runs"
+    severity: none
+    timestamp: "2026-12-02T17:43:24Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:pause"
+    observation: "skip — no review/test archives (0 produced)"
+    evidence: "needs >= 3 sprints"
+    severity: none
+    timestamp: "2026-12-02T17:43:24Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    observation: "skip — counter far below warning band; active pushback, not over-acceptance"
+    evidence: "consecutive_acceptances=1, pushback_dismissed=0 (beginner threshold=3)"
+    severity: none
+    timestamp: "2026-12-02T17:43:24Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:pause"
+    observation: "skip — single occurrence (main-commit request), caught by the guardrail and resolved; not a recurring pattern"
+    evidence: "no methodology-deviation DEC- entries"
+    severity: none
+    timestamp: "2026-12-02T17:43:24Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "advise — long single-sitting onboarding arc (HUG→GO→COLLECT→ASSESS→PLAN); PRODUCE is the heaviest activity; suggest resuming it in a fresh session. Plan sizing itself is healthy (8/10 pts)."
+    evidence: "5 lifecycle stages + 3 Gates in one sitting, before first code; beginner profile"
+    severity: low
+    timestamp: "2026-12-02T17:43:24Z"
+    sprint: 1
+    summarized: false
 
 last_activity: "/gse:plan"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-02T16:41:15Z"   # ISO 8601 timestamp
