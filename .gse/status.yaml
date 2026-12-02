@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: ""                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-02T15:05:31.414937Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -190,6 +190,62 @@ workflow_observations:              # list of { axis, moment, observation, evide
     evidence: "no sprint point totals"
     severity: none
     timestamp: "2026-12-02T11:14:40Z"
+    sprint: 0
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_closure:/gse:assess"
+    observation: "skip — bootstrap activities give no miscalibration basis"
+    evidence: "profile_drift_signals{} empty"
+    severity: none
+    timestamp: "2026-12-02T13:05:33Z"
+    sprint: 0
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_closure:/gse:assess"
+    observation: "skip — no completed sprint"
+    evidence: "needs >= 3 sprints of history"
+    severity: none
+    timestamp: "2026-12-02T13:05:33Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_closure:/gse:assess"
+    observation: "skip — no plan.yaml workflow yet"
+    evidence: "LC01 bootstrap sequence normal"
+    severity: none
+    timestamp: "2026-12-02T13:05:33Z"
+    sprint: 0
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_closure:/gse:assess"
+    observation: "skip — no review/test archives to trend"
+    evidence: "npm advisories captured as TASK-004, not a trend"
+    severity: none
+    timestamp: "2026-12-02T13:05:33Z"
+    sprint: 0
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_closure:/gse:assess"
+    observation: "skip — no acceptance streak"
+    evidence: "consecutive_acceptances=0"
+    severity: none
+    timestamp: "2026-12-02T13:05:33Z"
+    sprint: 0
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_closure:/gse:assess"
+    observation: "skip — no methodology-deviation DEC- entries"
+    evidence: "no recurring deviation pattern"
+    severity: none
+    timestamp: "2026-12-02T13:05:33Z"
+    sprint: 0
+    summarized: false
+  - axis: sustainability
+    moment: "activity_closure:/gse:assess"
+    observation: "skip — no point totals (sprint 0)"
+    evidence: "LC01 bootstrap cadence normal"
+    severity: none
+    timestamp: "2026-12-02T13:05:33Z"
     sprint: 0
     summarized: false
 

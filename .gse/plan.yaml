@@ -1,0 +1,61 @@
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+# Target: .gse/plan.yaml
+# This is the AUTHORITATIVE schema — plan.md and spec reference this template.
+#
+# STATUS: draft — the user stopped the session mid-PLAN before confirming the goal
+# wording. Tasks and budget are the user's own selection (03/12 exercise). Resume
+# with /gse:go: it will present this plan and ask the approval Gate.
+
+version: 1
+id: "PLN-001"                             # PLN-NNN — artefact ID for traceability
+sprint: 1                                 # Sprint number (integer, 1+)
+mode: full                                # full | lightweight (micro has no plan.yaml)
+status: draft                             # draft awaiting user approval; -> active once confirmed
+goal: "v0.2 — hold up at scale, and let you correct a mistake."
+
+tasks:
+  - id: TASK-002
+    order: 1
+    complexity: 2
+    branch: gse/sprint-01/feat/perf-1000-expenses
+  - id: TASK-001
+    order: 2
+    complexity: 3
+    branch: gse/sprint-01/feat/edit-expense
+  - id: TASK-003
+    order: 3
+    complexity: 3
+    branch: gse/sprint-01/feat/category-summary
+
+budget:
+  total: 8                                # sum of selected task complexity (config cap: 10)
+  consumed: 0                             # sum of completed task complexity
+  remaining: 8                            # total - consumed
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:
+    - activity: collect
+      completed_at: "2026-12-02T11:14:40Z"
+      notes: "Internal inventory — 42 files (17 src+test TS/TSX); no sprint artefacts, no learning notes."
+    - activity: assess
+      completed_at: "2026-12-02T13:05:33Z"
+      notes: "Gap analysis vs v0.1 goals: 6 covered, 1 partial (traceability), 1 uncovered (performance), 1 at risk (dev advisories); seeded TASK-001..004."
+  active: plan                            # PLAN paused mid-way — awaiting goal confirmation
+  pending: [reqs, design, preview, tests, produce, review, deliver]
+  skipped: []
+
+coherence:
+  last_evaluated: "2026-12-02T15:05:31Z"
+  scope_changes: []
+  alerts: []
+
+risks: []
+  # list of:
+  # - description: ""                     # Risk statement
+  #   likelihood: low                     # low | medium | high
+  #   mitigation: ""                      # Mitigation plan
+
+created: "2026-12-02T15:05:31Z"           # ISO 8601
+updated: "2026-12-02T15:05:31Z"           # ISO 8601
