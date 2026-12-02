@@ -248,6 +248,62 @@ workflow_observations:              # list of { axis, moment, observation, evide
     timestamp: "2026-12-02T13:05:33Z"
     sprint: 0
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_closure:/gse:plan"
+    observation: "advise — user consistently wants more rationale before deciding; options may be under-framed for a beginner. Suggest more explanation per Gate option, not an expertise change."
+    evidence: "two Discuss selections on the plan Gate + self-authored task selection; consecutive_acceptances=0"
+    severity: low
+    timestamp: "2026-12-02T16:41:15Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_closure:/gse:plan"
+    observation: "skip — no prior GSE-managed sprint (needs >= 3)"
+    evidence: "sprint 0 was bootstrap; 0 points consumed"
+    severity: none
+    timestamp: "2026-12-02T16:41:15Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_closure:/gse:plan"
+    observation: "skip — workflow coherent (reqs active; no skips/re-runs)"
+    evidence: "R1 perf risk tracked in plan.yaml.risks, not a flow deviation"
+    severity: none
+    timestamp: "2026-12-02T16:41:15Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_closure:/gse:plan"
+    observation: "skip — no review archives; single test-pass point, no trend"
+    evidence: "needs >= 3 sprints"
+    severity: none
+    timestamp: "2026-12-02T16:41:15Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_closure:/gse:plan"
+    observation: "skip — no acceptance streak (consecutive_acceptances=0)"
+    evidence: "active engagement (Discuss, self-authoring); Discuss-frequency counted once under profile_calibration"
+    severity: none
+    timestamp: "2026-12-02T16:41:15Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_closure:/gse:plan"
+    observation: "skip — no recurring methodology-deviation DEC- entries"
+    evidence: "single sprint of GSE history"
+    severity: none
+    timestamp: "2026-12-02T16:41:15Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "activity_closure:/gse:plan"
+    observation: "skip — sprint sized 8 pts (healthy); no cadence baseline"
+    evidence: "sessions_without_progress=0"
+    severity: none
+    timestamp: "2026-12-02T16:41:15Z"
+    sprint: 1
+    summarized: false
 
 last_activity: "/gse:plan"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-02T16:41:15Z"   # ISO 8601 timestamp
