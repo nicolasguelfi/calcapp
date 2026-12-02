@@ -58,23 +58,28 @@ gse:
   3. Given an expense dated in a previous month, when I view the dashboard, then it is not counted in any per-category subtotal (nor in the overall month total).
   4. Given the month's expenses change (add, edit or delete), when the dashboard re-renders, then every per-category subtotal matches the current stored data and their sum equals the overall month total.
   5. The category lines are shown in a defined order — category subtotal descending, then category name ascending as the tie-break.
-- **Traces:** derives_from (TASK-003) | tested_by (—)
+  6. The expense list is shown in pages; the per-category subtotals and the month total are computed over **all** expenses of the month, not only the visible page (page size per REQ-101).
+- **Amended:** 2026-12-02 (DESIGN — DEC-009) — the list is paginated (AC6 added); totals are computed over all matching expenses.
+- **Deferred:** 2026-12-02 (DEC-011) — the design re-baseline put the cycle over budget; TASK-003 was deferred to a later cycle. REQ-002 remains valid and is **out of sprint 1**.
+- **Traces:** derives_from (TASK-003 — now pool) | tested_by (—)
 
 ### REQ-003 — Configurable maximum amount, confirmation when exceeded
 
 - **Type:** functional
 - **Actor:** The person recording their expenses
-- **Capability:** Set a global maximum expense amount in app settings; when entering (or editing to) an amount above that maximum, confirm before it is saved.
+- **Capability:** Set a global maximum expense amount in app settings — **required before any expense can be entered**; when entering (or editing to) an amount above that maximum, confirm before it is saved.
 - **Rationale:** Guard against input errors — e.g. typing `50000` instead of `500.00`. The app should not silently accept an amount above the configured maximum; it must ask first.
 - **Priority:** Should
+- **Amended:** 2026-12-02 (DESIGN — DEC-007) — the maximum is now **required before use**, with no "no limit" state; AC1 added.
 - **Acceptance Criteria:**
-  1. Given a maximum amount is configured in settings, when I enter an amount above it while adding or editing an expense, then the app asks me to confirm before saving.
-  2. Given the confirmation is shown, when I confirm, then the expense is saved with that amount.
-  3. Given the confirmation is shown, when I decline, then the expense is **not** saved and my entered values are kept so I can correct them.
-  4. Given an amount at or below the configured maximum, when I save, then no confirmation is shown.
-  5. Given I change the maximum amount in settings, when I save the setting, then the new value is used for subsequent checks and persists across a page reload.
-  6. Given I enter an invalid maximum (blank, 0, negative, or non-numeric), when I save the setting, then it is rejected with a message surfaced like the existing form and the previous maximum is kept.
-  7. Given I lower the maximum below amounts already stored, when I save the setting, then existing stored expenses are left untouched — the guard applies only when an amount is entered (add or edit).
+  1. Given no maximum has been set, when I try to add an expense, then the app does not save it and directs me to Settings. (Until a maximum is set, adding is blocked; existing stored expenses are untouched.)
+  2. Given a maximum is set, when I enter an amount above it while adding or editing an expense, then the app asks me to confirm before saving.
+  3. Given the confirmation is shown, when I confirm, then the expense is saved with that amount.
+  4. Given the confirmation is shown, when I decline, then the expense is **not** saved and my entered values are kept so I can correct them.
+  5. Given an amount at or below the configured maximum, when I save, then no confirmation is shown.
+  6. Given I change the maximum amount in settings, when I save the setting, then the new value is used for subsequent checks and persists across a page reload.
+  7. Given I enter an invalid maximum (blank, 0, negative, or non-numeric), when I save the setting, then it is rejected with a message surfaced like the existing form and the previous maximum is kept.
+  8. Given I lower the maximum below amounts already stored, when I save the setting, then existing stored expenses are left untouched — the guard applies only when an amount is entered (add or edit).
 - **Traces:** derives_from (TASK-006) | tested_by (—)
 
 ## Non-Functional Requirements
@@ -87,12 +92,14 @@ gse:
   - **Metric:** Dashboard render time for the expense list **plus** the month totals (overall total and, once REQ-002 ships, the per-category subtotals).
   - **Goal:** < 100 ms. **Target:** < 200 ms (hard fail above 200 ms). **Stretch:** n/a. **Tolerable band:** 200–250 ms logs a warning but does not fail the build when the deterministic assertion below passes. **Fail:** > 250 ms, or the deterministic assertion fails.
   - **Measurement:** An automated test that seeds 1,000 expenses and measures the render, **paired with a deterministic structural assertion** — the totals are computed in a single pass over the list — which is the primary pass criterion (the timing figure is the environment-sensitive signal). If `jsdom` cannot hold the target, the timing measurement moves to a real browser (Playwright) while the structural assertion stays in the unit suite.
-  - **Scope note:** the metric includes rendering the 1,000-row list; whether list virtualization/pagination is permitted if the plain render misses the target is an open design question (OQ-006).
+  - **Scope note:** the metric covers rendering the visible **page** of the list plus the totals computed over all 1,000 expenses. The list is paginated; the page size is chosen as the largest that keeps the dashboard under the target, **determined by measurement during this task** (DEC-009).
 - **Rationale:** The dashboard must stay usable as expense history grows; without a target, "fast enough" is unfalsifiable.
 - **Priority:** Must
 - **Acceptance Criteria:**
-  1. Given 1,000 stored expenses, when the dashboard renders, then the list and the month total are produced in under 200 ms (hard fail above 200 ms).
-  2. The month total (and, once REQ-002 ships, the per-category subtotals) is computed in a single pass over the expense list.
+  1. Given 1,000 stored expenses, when the dashboard renders, then the visible page of the list and the month total are produced in under 200 ms (hard fail above 200 ms).
+  2. The month total (and the per-category subtotals) is computed in a single pass over the **full** expense list — not only the visible page.
+  3. The page size is derived from the render-cost measurement (the largest size meeting the target), not guessed.
+- **Amended:** 2026-12-02 (DESIGN — DEC-009) — the list is paginated, so the metric covers the visible page + totals over all; AC3 added (page size from measurement).
 - **Traces:** derives_from (TASK-002) | tested_by (—)
 
 ### REQ-102 — Accessibility of the new controls
@@ -112,13 +119,13 @@ gse:
 
 ## Traceability Matrix
 
-| Req ID  | Task     | Design | Tests | Status |
-|---------|----------|--------|-------|--------|
-| REQ-001 | TASK-001 |        |       | draft  |
-| REQ-002 | TASK-003 |        |       | draft  |
-| REQ-003 | TASK-006 |        |       | draft  |
-| REQ-101 | TASK-002 |        |       | draft  |
-| REQ-102 | TASK-001, TASK-003, TASK-006 | | | draft |
+| Req ID  | Task | Design | Tests | Status |
+|---------|------|--------|-------|--------|
+| REQ-001 | TASK-001 | DES-001 | | approved |
+| REQ-002 | TASK-003 (deferred — pool) | DES-005 | | deferred |
+| REQ-003 | TASK-006 | DES-002, DES-003, DES-004 | | approved |
+| REQ-101 | TASK-002 | DES-005 | | approved |
+| REQ-102 | TASK-001, TASK-003, TASK-006 | DES-001..006 | | approved |
 
 ## Coverage Analysis (Step 6)
 
@@ -150,25 +157,45 @@ gse:
   question: "How should editing an expense be presented — inline in the list, a dedicated edit page, or a dialog?"
   resolves_in: DESIGN
   impact: behavioral
-  status: pending
+  status: resolved
+  answered_by: user
+  resolved_in: DESIGN
+  confidence: high
+  answer: "A dedicated /edit/:id screen reusing ExpenseForm (DES-001, DEC-005)."
+  traces: [DEC-005]
   raised_at: REQ-001
 - id: OQ-002
   question: "Where should the maximum-amount setting live and be stored (a new settings route + localStorage key), and does it need its own page or can it sit on an existing one?"
   resolves_in: DESIGN
   impact: architectural
-  status: pending
+  status: resolved
+  answered_by: user
+  resolved_in: DESIGN
+  confidence: high
+  answer: "Its own /settings screen; persisted under the dedicated localStorage key calcapp.settings (DES-002, DEC-006)."
+  traces: [DEC-006]
   raised_at: REQ-003
 - id: OQ-003
   question: "What is the behaviour when no maximum is configured — a sensible default value, or the guard disabled until set?"
   resolves_in: DESIGN
   impact: behavioral
-  status: pending
+  status: resolved
+  answered_by: user
+  resolved_in: DESIGN
+  confidence: high
+  answer: "A maximum is required before use — adding is blocked and directed to Settings; there is no 'no limit' state (DES-003, DEC-007). Amends REQ-003."
+  traces: [DEC-007]
   raised_at: REQ-003
 - id: OQ-004
   question: "How should the exceed-maximum confirmation be shown — the existing window.confirm pattern (as used for delete) or a custom, accessible dialog?"
   resolves_in: DESIGN
   impact: behavioral
-  status: pending
+  status: resolved
+  answered_by: user
+  resolved_in: DESIGN
+  confidence: high
+  answer: "Reuse the existing window.confirm pattern used for delete (DES-004, DEC-008)."
+  traces: [DEC-008]
   raised_at: REQ-003
 - id: OQ-005
   question: "What accessibility bar applies to the new controls (REQ-102)?"
@@ -184,5 +211,10 @@ gse:
   question: "If the plain 1,000-row render misses the 200 ms target, is list virtualization or pagination permitted (a design trade-off against the current simple markup)?"
   resolves_in: DESIGN
   impact: architectural
-  status: pending
+  status: resolved
+  answered_by: user
+  resolved_in: DESIGN
+  confidence: high
+  answer: "Paginate the list; the page size is the largest that keeps the dashboard under 200 ms, chosen from measurement during TASK-002; totals are computed over all expenses (DES-005, DEC-009). Amends REQ-002 and REQ-101."
+  traces: [DEC-009]
   raised_at: REQ-101

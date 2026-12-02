@@ -13,25 +13,21 @@ goal: "v0.2 — hold up at scale, and let you correct a mistake."
 tasks:
   - id: TASK-002
     order: 1
-    complexity: 2
+    complexity: 3
     branch: gse/sprint-01/feat/perf-1000-expenses
   - id: TASK-001
     order: 2
     complexity: 3
     branch: gse/sprint-01/feat/edit-expense
-  - id: TASK-003
+  - id: TASK-006
     order: 3
     complexity: 3
-    branch: gse/sprint-01/feat/category-summary
-  - id: TASK-006
-    order: 4
-    complexity: 2
     branch: gse/sprint-01/feat/max-amount-guard
 
 budget:
-  total: 10                               # sum of selected task complexity (config cap: 10)
+  total: 9                                # sum of selected task complexity (config cap: 10)
   consumed: 0                             # sum of completed task complexity
-  remaining: 10                           # total - consumed
+  remaining: 9                            # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -48,8 +44,11 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-02T20:30:38Z"
       notes: "5 REQs approved (REQ-001/002/003/101/102). Max-amount guard added as TASK-006 (DEC-004, 2 pts → budget 10/10); TASK-005 (forecasting) captured in pool. All 10 requirements-analyst findings (5 MEDIUM, 5 LOW) resolved; coverage + ISO-25010 quality sections written; OQ-001..004, OQ-006 deferred to DESIGN."
-  active: design                          # next activity after REQS
-  pending: [preview, tests, produce, review, deliver]
+    - activity: design
+      completed_at: "2026-12-02T21:12:43Z"
+      notes: "6 DES + DEC-005..010. Resolved OQ-001..004/006 (edit screen; /settings + calcapp.settings; max required before use; window.confirm; paginate with measurement-derived page size). Amended REQ-002/003/101. Security pass: 0 HIGH, 4 MEDIUM, 4 LOW — all folded into the design. Inform-tier choices accepted."
+  active: preview                         # next activity after DESIGN
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:
@@ -63,6 +62,10 @@ coherence:
       trigger: reqs-elicitation
       description: "User decision (DEC-004) to include the configurable max-amount guard in this sprint. TASK-006 added to sprint 1 (2 pts); all three original tasks kept (Plan 1). Budget now at the 10-pt cap."
       budget_impact: "+2 pts (8 → 10, at cap)"
+    - timestamp: "2026-12-02T21:12:43Z"
+      trigger: design-closure
+      description: "Design re-baseline (DEC-011): DESIGN's REQ amendments grew the true scope. TASK-002 and TASK-006 re-estimated 2 → 3 (pagination + measurement; settings screen + first-use gate), taking the cycle to 12 pts — 2 over the 10-cap. Per the user's decision, TASK-003 (per-category summary) deferred to a later cycle; TASK-002/TASK-001/TASK-006 remain. This supersedes the REQS-closure headroom advise with the concrete design numbers."
+      budget_impact: "TASK-003 removed (−3); TASK-002/TASK-006 repriced (+2) → net 9/10 (1 pt headroom)"
   alerts: []
 
 risks:
@@ -70,9 +73,9 @@ risks:
     likelihood: medium
     mitigation: "Define metric / target / tolerable threshold at REQS; pair the timing check with a deterministic structural assertion (single-pass computation); measure in a real browser if jsdom proves inadequate."
 
-  - description: "Sprint budget is at the 10-point cap (Plan 1, DEC-004) with zero headroom; combined with the TASK-002 growth risk above, any single task overrunning its estimate has nowhere to absorb."
+  - description: "Sprint was at the 10-point cap with zero headroom (Plan 1, DEC-004); the TASK-002 growth risk above materialised at DESIGN and the cycle re-priced to 12 pts."
     likelihood: medium
-    mitigation: "Keep task estimates honest during PRODUCE; if a task starts to overrun, surface it early and consider deferring TASK-003 (category summary) — the most deferrable task — rather than compressing quality."
+    mitigation: "RESOLVED at design closure (DEC-011): TASK-003 (category summary) deferred, TASK-002/TASK-006 re-estimated → cycle now 9/10 with 1 pt headroom. Remaining exposure: only 1 pt of headroom, so keep estimates honest during PRODUCE and surface any overrun early."
 
 created: "2026-12-02T15:05:31Z"           # ISO 8601
-updated: "2026-12-02T20:24:30Z"           # ISO 8601
+updated: "2026-12-02T21:12:43Z"           # ISO 8601

@@ -45,7 +45,7 @@ items:
     artefact_type: code
     sprint: 1
     priority: must
-    complexity: 2
+    complexity: 3
     traces:
       implements: [REQ-101]
       derives_from: []
@@ -76,24 +76,24 @@ items:
 
   - id: TASK-003
     title: "Monthly summary per category on the dashboard"
-    description: "Show how much was spent per category for the current month, in addition to the overall total."
+    description: "Show how much was spent per category for the current month, in addition to the overall total. Deferred from sprint 1 to a later cycle on 2026-12-02 (DEC-011) when the design re-baseline put the cycle over budget."
     artefact_type: code
-    sprint: 1
+    sprint: null
     priority: should
     complexity: 3
     traces:
       implements: [REQ-002, REQ-102]
       derives_from: []
     acceptance_criteria: "The dashboard shows one line per category used this month with its subtotal, and categories with no expense do not appear."
-    status: planned
+    status: open
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: collect
     origin_ref: null
     git:
-      branch: gse/sprint-01/feat/category-summary
-      branch_status: planned
+      branch: null
+      branch_status: null
       worktree: null
       worktree_status: null
       last_commit: null
@@ -185,7 +185,7 @@ items:
     artefact_type: code
     sprint: 1
     priority: should
-    complexity: 2
+    complexity: 3
     traces:
       implements: [REQ-003, REQ-102]
       derives_from: []

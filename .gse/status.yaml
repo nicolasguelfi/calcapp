@@ -69,6 +69,12 @@ learning_preambles:                 # list of { topic, offered_at, sprint, respo
     response: not-now
     lrn_ref: null
     timestamp: "2026-12-02T20:17:23Z"
+  - topic: "Architecture decision records — how an open question (OQ-) becomes a DEC- (context, options, reversibility + consequence horizons)"
+    offered_at: "2026-12-02T20:46:36Z"
+    sprint: 1
+    response: not-now
+    lrn_ref: null
+    timestamp: "2026-12-02T20:46:36Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -484,9 +490,65 @@ workflow_observations:              # list of { axis, moment, observation, evide
     timestamp: "2026-12-02T20:30:38Z"
     sprint: 1
     summarized: false
+  - axis: workflow_health
+    moment: "activity_closure:/gse:design"
+    observation: "advise — DESIGN ran canonically but its closure skipped the plan-coherence re-evaluation: the two REQ amendments the design introduced are not reflected in the plan's scope ledger or task estimates, and PRODUCE would start with stale estimates against a budget pinned at the 10-pt cap. Before PRODUCE, re-baseline the affected tasks (TASK-002/003 above all, TASK-006 next) and log the scope change; if the re-baseline crosses 10 pts, decide now whether TASK-003 is the designated deferral."
+    evidence: "plan.yaml last_evaluated still 20:24:30Z (REQS time); DEC-007 amends REQ-003 (TASK-006 gains a first-use gate); DEC-009 amends REQ-002/101 (TASK-002 + TASK-003: dashboard paginates, page size by measurement); estimates unchanged; plan risk R1 predicted TASK-002 growth, R2 flags zero headroom"
+    severity: medium
+    timestamp: "2026-12-02T21:12:43Z"
+    sprint: 1
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_closure:/gse:design"
+    observation: "skip — accumulating evidence is positive and consistent, not drift: user again engaged at decision level ('change some', changed two specific design choices) while still wanting rationale. No declared dimension contradicted; defer any profile conversation to /gse:compound Axe 3."
+    evidence: "declared beginner + collaborative; observed: modified 2 of the framed design choices; profile_drift_signals{} still empty"
+    severity: none
+    timestamp: "2026-12-02T21:12:43Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_closure:/gse:design"
+    observation: "skip — no pace signal (nothing consumed, no task started); the estimate-vs-scope concern is reported under workflow_health to avoid double-counting."
+    evidence: "budget consumed 0, remaining 10; TASK-001/002/003/006 status planned"
+    severity: none
+    timestamp: "2026-12-02T21:12:43Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_closure:/gse:design"
+    observation: "skip — single sprint, no archive history to trend. Positive data point: design-time security pass 0 HIGH / 4 MEDIUM / 4 LOW, all folded into the design rather than deferred."
+    evidence: "review_findings_open: 0; zero deferred findings from the security pass"
+    severity: none
+    timestamp: "2026-12-02T21:12:43Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_closure:/gse:design"
+    observation: "skip — far below warning band; the session was the opposite of over-acceptance (user modified design decisions and answered a follow-up)."
+    evidence: "consecutive_acceptances=1, pushback_dismissed=0 (beginner threshold=3); only the Inform-tier batch was accepted, and it was explicitly surfaced"
+    severity: none
+    timestamp: "2026-12-02T21:12:43Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_closure:/gse:design"
+    observation: "skip — no sanctioned step bypassed; amending an approved REQ during DESIGN is the methodology's own OQ-resolution path (traced). The missing downstream propagation is reported under workflow_health, not as a deviation (first occurrence)."
+    evidence: "DEC-007 derives_from OQ-003 · amends REQ-003; DEC-009 derives_from OQ-006 · amends REQ-002/101; zero methodology-deviation DEC- entries across DEC-001..010"
+    severity: none
+    timestamp: "2026-12-02T21:12:43Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "activity_closure:/gse:design"
+    observation: "skip — no non-duplicative signal; sitting ~55 min, ordinary; sprint total 10 pts under §8 guidance; prior sustainability advise still pending."
+    evidence: "budget.total 10 pts vs §8 guidance 12; REQS→DESIGN sitting ~55 min"
+    severity: none
+    timestamp: "2026-12-02T21:12:43Z"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:reqs"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-02T20:30:38Z"   # ISO 8601 timestamp
+last_activity: "/gse:design"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-02T21:12:43Z"   # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -496,6 +558,10 @@ activity_history:                   # list of { activity, completed_at, sprint, 
     completed_at: "2026-12-02T20:30:38Z"
     sprint: 1
     notes: "5 REQs approved; TASK-006 added (DEC-004); TASK-005 captured in pool. LC01 → LC02."
+  - activity: design
+    completed_at: "2026-12-02T21:12:43Z"
+    sprint: 1
+    notes: "6 DES + DEC-005..010; OQ-001..004/006 resolved; REQ-002/003/101 amended; security pass folded in (0 HIGH)."
   # Reset by /gse:plan --strategic for the new sprint (spec plan.md Step 7).
   # The sprint-0 bootstrap history (hug, go, collect, assess) is archived in
   # .gse/plan.yaml → workflow.completed, and in git history / .gse/decisions.md.
