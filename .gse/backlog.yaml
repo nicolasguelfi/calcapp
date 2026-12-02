@@ -4,27 +4,26 @@
 # Git state is tracked per-TASK — no separate worktree tracking file.
 
 items:
-  # --- Candidate tasks seeded by /gse:assess (sprint 0 → pool) ---
   - id: TASK-001
     title: "Edit an existing expense (correct a mistake)"
     description: "The dashboard can only delete. Add a way to correct an amount, category or date already stored."
     artefact_type: code
-    sprint: null
+    sprint: 1
     priority: should
     complexity: 3
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "From the dashboard, changing a stored expense updates it in place in the list and in storage; the monthly total follows."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: collect
     origin_ref: null
     git:
-      branch: null
-      branch_status: null
+      branch: gse/sprint-01/feat/edit-expense
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -38,28 +37,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-02T11:16:00Z"
-    updated: "2026-12-02T11:16:00Z"
+    updated: "2026-12-02T16:41:15Z"
 
   - id: TASK-002
     title: "Meet a measurable performance target: list 1,000 expenses under 200 ms"
     description: "Non-functional gap: no quality target exists for the dashboard at scale. Define and meet a measurable performance requirement (Gilb Planguage: metric, target, measurement)."
     artefact_type: code
-    sprint: null
+    sprint: 1
     priority: must
     complexity: 2
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "With 1,000 stored expenses, the dashboard renders the list and the month total in under 200 ms on the course machine, proven by an automated test."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: collect
     origin_ref: null
     git:
-      branch: null
-      branch_status: null
+      branch: gse/sprint-01/feat/perf-1000-expenses
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -73,28 +72,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-02T11:16:00Z"
-    updated: "2026-12-02T11:16:00Z"
+    updated: "2026-12-02T16:41:15Z"
 
   - id: TASK-003
     title: "Monthly summary per category on the dashboard"
     description: "Show how much was spent per category for the current month, in addition to the overall total."
     artefact_type: code
-    sprint: null
+    sprint: 1
     priority: should
     complexity: 3
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "The dashboard shows one line per category used this month with its subtotal, and categories with no expense do not appear."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: collect
     origin_ref: null
     git:
-      branch: null
-      branch_status: null
+      branch: gse/sprint-01/feat/category-summary
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -108,7 +107,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-02T11:16:00Z"
-    updated: "2026-12-02T11:16:00Z"
+    updated: "2026-12-02T16:41:15Z"
 
   - id: TASK-004
     title: "Update dev dependencies to clear npm audit advisories"

@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.5"                  # filled by /gse:hug from VERSION registry at project init
-current_sprint: 0                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
+current_sprint: 1                      # 1 = first GSE-managed sprint (activated by PLAN). Prior baseline was sprint 0.
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 (LC02 starts when REQS closes)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -249,29 +249,16 @@ workflow_observations:              # list of { axis, moment, observation, evide
     sprint: 0
     summarized: false
 
-last_activity: "/gse:assess"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-02T13:05:33Z"   # ISO 8601 timestamp
+last_activity: "/gse:plan"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-02T16:41:15Z"   # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                   # list of { activity, completed_at, sprint, notes }
-  - activity: /gse:hug
-    completed_at: "2026-12-02T11:11:20Z"
-    sprint: 0
-    notes: "Profile created — beginner, collaborative, chat en, tips on. Project state (.gse/config.yaml, status.yaml, profile.yaml) committed."
-  - activity: /gse:go
-    completed_at: "2026-12-02T11:11:20Z"
-    sprint: 0
-    notes: "Complexity assessment → Full mode. Dependency audit Soft warning (12 dev-tool advisories). Next: LC01 COLLECT."
-  - activity: /gse:collect
-    completed_at: "2026-12-02T11:14:40Z"
-    sprint: 0
-    notes: "Internal inventory: 42 project files (17 src+test TS/TSX, 6 docs, config/CI/Docker). No sprint artefacts, no learning notes. 3 runtime deps; git main @40 commits, tag v0.1."
-  - activity: /gse:assess
-    completed_at: "2026-12-02T13:05:33Z"
-    sprint: 0
-    notes: "Gap analysis vs v0.1 README goals: 6 covered, 1 partial (traceability artefacts), 1 uncovered (performance at scale), 1 at risk (dev advisories). Seeded 4 candidate tasks (TASK-001..004)."
+activity_history: []                # list of { activity, completed_at, sprint, notes }
+  # Reset by /gse:plan --strategic for the new sprint (spec plan.md Step 7).
+  # The sprint-0 bootstrap history (hug, go, collect, assess) is archived in
+  # .gse/plan.yaml → workflow.completed, and in git history / .gse/decisions.md.
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
