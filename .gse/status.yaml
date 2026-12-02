@@ -4,11 +4,11 @@
 
 gse_version: "0.93.5"                  # filled by /gse:hug from VERSION registry at project init
 current_sprint: 1                      # 1 = first GSE-managed sprint (activated by PLAN). Prior baseline was sprint 0.
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03 (LC02 starts when REQS closes)
+current_phase: LC02                    # LC00 | LC01 | LC02 | LC03 (LC02 starts when REQS closes)
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-02-1810.yaml"   # filename of the active checkpoint
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -63,6 +63,12 @@ learning_preambles:                 # list of { topic, offered_at, sprint, respo
     response: quick-overview
     lrn_ref: LRN-001
     timestamp: "2026-12-02T17:19:42Z"
+  - topic: "Making a non-functional requirement measurable — Gilb Planguage (metric / target / measurement), applied to TASK-002's performance target"
+    offered_at: "2026-12-02T20:17:23Z"
+    sprint: 1
+    response: not-now
+    lrn_ref: null
+    timestamp: "2026-12-02T20:17:23Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -422,20 +428,80 @@ workflow_observations:              # list of { axis, moment, observation, evide
     timestamp: "2026-12-02T18:11:32Z"
     sprint: 1
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_closure:/gse:reqs"
+    observation: "skip — observed behavior is collaborative working as declared, not drift (user steered scope at DEC-004 and chose among framed options); refines, does not contradict, the earlier /gse:plan advise."
+    evidence: "declared decision_involvement: collaborative; observed: chose Plan 1 vs Plan 2 at a Gate; profile_drift_signals{} empty"
+    severity: none
+    timestamp: "2026-12-02T20:30:38Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_closure:/gse:reqs"
+    observation: "advise — sprint 1 is planned at 10/10 pts (cap, zero headroom) with TASK-002 already flagged medium-likelihood to grow; any single overrun has nowhere to absorb. Before PRODUCE, name the designated deferral up front (TASK-003 category summary, per plan risk R2) and surface overruns the moment they appear rather than compressing quality."
+    evidence: "plan budget total 10 / consumed 0 (cap reached by DEC-004, +2 pts); plan risks R1 (TASK-002 growth) + R2 (zero headroom); coherence.alerts[] empty until tasks start completing"
+    severity: medium
+    timestamp: "2026-12-02T20:30:38Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_closure:/gse:reqs"
+    observation: "skip — REQS executed canonically; the mid-activity scope change followed the sanctioned path (Gate → DEC-004 → TASK-006 + coherence.scope_changes) and the second idea was pooled (TASK-005), not forced in."
+    evidence: "workflow.skipped[] empty; pending [preview, tests, produce, review, deliver] intact; LC01 → LC02 is the expected first-LC02-activity trigger"
+    severity: none
+    timestamp: "2026-12-02T20:30:38Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_closure:/gse:reqs"
+    observation: "skip — single data point, not a trend (10 requirements-analyst findings, all resolved before approval, is healthy but needs >= 3 sprints of archives to mean anything directionally)."
+    evidence: "review_findings_open: 0; all 10 findings closed pre-approval; no prior REQS/review archives"
+    severity: none
+    timestamp: "2026-12-02T20:30:38Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_closure:/gse:reqs"
+    observation: "skip — counter far below the warning band; the session was the opposite of over-acceptance (user pushed back, steered scope, inspected specific sections)."
+    evidence: "consecutive_acceptances=1, pushback_dismissed=0 (beginner threshold=3); one activity-scoped 'Not now' on the P14 preamble"
+    severity: none
+    timestamp: "2026-12-02T20:30:38Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_closure:/gse:reqs"
+    observation: "skip — no sanctioned step bypassed; the mid-sprint scope addition is a Gate-recorded, methodology-supported path (first occurrence), not a deviation."
+    evidence: "zero methodology-deviation DEC- entries (DEC-001..004 only); PRODUCE/test-strategy guardrails not yet reached"
+    severity: none
+    timestamp: "2026-12-02T20:30:38Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "activity_closure:/gse:reqs"
+    observation: "skip — sprint point total (10) sits under the spec §8 feature-sprint guidance (~12), so no cadence/volume concern; the prior long-sitting advise was partly acted on (REQS ran in a fresh sitting)."
+    evidence: "budget.total 10 pts vs §8 guidance 12; this sitting: REQS only"
+    severity: none
+    timestamp: "2026-12-02T20:30:38Z"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:plan"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-02T16:41:15Z"   # ISO 8601 timestamp
+last_activity: "/gse:reqs"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-02T20:30:38Z"   # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []                # list of { activity, completed_at, sprint, notes }
+activity_history:                   # list of { activity, completed_at, sprint, notes }
+  - activity: reqs
+    completed_at: "2026-12-02T20:30:38Z"
+    sprint: 1
+    notes: "5 REQs approved; TASK-006 added (DEC-004); TASK-005 captured in pool. LC01 → LC02."
   # Reset by /gse:plan --strategic for the new sprint (spec plan.md Step 7).
   # The sprint-0 bootstrap history (hug, go, collect, assess) is archived in
   # .gse/plan.yaml → workflow.completed, and in git history / .gse/decisions.md.
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
+sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
   TASK-001: planned
   TASK-002: planned

@@ -12,7 +12,7 @@ items:
     priority: should
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-001, REQ-102]
       derives_from: []
     acceptance_criteria: "From the dashboard, changing a stored expense updates it in place in the list and in storage; the monthly total follows."
     status: planned
@@ -47,7 +47,7 @@ items:
     priority: must
     complexity: 2
     traces:
-      implements: []
+      implements: [REQ-101]
       derives_from: []
     acceptance_criteria: "With 1,000 stored expenses, the dashboard renders the list and the month total in under 200 ms on the course machine, proven by an automated test."
     status: planned
@@ -82,7 +82,7 @@ items:
     priority: should
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-002, REQ-102]
       derives_from: []
     acceptance_criteria: "The dashboard shows one line per category used this month with its subtotal, and categories with no expense do not appear."
     status: planned
@@ -143,3 +143,73 @@ items:
       summary: null
     created: "2026-12-02T11:16:00Z"
     updated: "2026-12-02T11:16:00Z"
+
+  - id: TASK-005
+    title: "Expense forecasting + plan-based adaptation suggestions"
+    description: "Use the expense history already stored to forecast upcoming expenses, and suggest several adaptations based on the user's own expense plans. Product-roadmap idea captured during sprint-1 elicitation; needs its own data model (history + plans) and a prediction/advisory algorithm before it can be built."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 5
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "TBD — to be defined at REQS for the cycle that plans this task. Provisional: given stored expense history, the app forecasts upcoming expenses and proposes adaptations tied to the user's stated expense plans."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: reqs
+    origin_ref: null
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-02T20:19:43Z"
+    updated: "2026-12-02T20:19:43Z"
+
+  - id: TASK-006
+    title: "Configurable max expense amount, with confirmation when exceeded"
+    description: "Add an app settings area that stores a global maximum amount for expenses. On adding or editing an expense, an amount above that maximum must not be saved silently: the app asks for confirmation first; declining blocks the save. Guards against input errors (e.g. 50000 instead of 500.00). Added to sprint 1 during REQS elicitation (DEC-004)."
+    artefact_type: code
+    sprint: 1
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-003, REQ-102]
+      derives_from: []
+    acceptance_criteria: "Given a maximum amount configured in settings, when an amount above it is entered on add or edit, then the app asks for confirmation; confirming saves the expense and declining does not. Amounts at or below the maximum save without confirmation."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: reqs
+    origin_ref: null
+    git:
+      branch: gse/sprint-01/feat/max-amount-guard
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-02T20:24:30Z"
+    updated: "2026-12-02T20:24:30Z"

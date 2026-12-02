@@ -23,11 +23,15 @@ tasks:
     order: 3
     complexity: 3
     branch: gse/sprint-01/feat/category-summary
+  - id: TASK-006
+    order: 4
+    complexity: 2
+    branch: gse/sprint-01/feat/max-amount-guard
 
 budget:
-  total: 8                                # sum of selected task complexity (config cap: 10)
+  total: 10                               # sum of selected task complexity (config cap: 10)
   consumed: 0                             # sum of completed task complexity
-  remaining: 8                            # total - consumed
+  remaining: 10                           # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -41,17 +45,24 @@ workflow:
     - activity: plan
       completed_at: "2026-12-02T16:41:15Z"
       notes: "Sprint 1 activated: TASK-002, TASK-001, TASK-003 (8/10 pts); TASK-004 stays in pool. Integration branch gse/sprint-01/integration created."
-  active: reqs                            # next activity after PLAN
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-02T20:30:38Z"
+      notes: "5 REQs approved (REQ-001/002/003/101/102). Max-amount guard added as TASK-006 (DEC-004, 2 pts → budget 10/10); TASK-005 (forecasting) captured in pool. All 10 requirements-analyst findings (5 MEDIUM, 5 LOW) resolved; coverage + ISO-25010 quality sections written; OQ-001..004, OQ-006 deferred to DESIGN."
+  active: design                          # next activity after REQS
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-02T16:41:15Z"
+  last_evaluated: "2026-12-02T20:24:30Z"
   scope_changes:
     - timestamp: "2026-12-02T16:41:15Z"
       trigger: plan-activation
       description: "Initial sprint plan approved — 3 tasks selected from the pool (TASK-004 left in pool)."
       budget_impact: "+8 pts (of 10 cap)"
+    - timestamp: "2026-12-02T20:24:30Z"
+      trigger: reqs-elicitation
+      description: "User decision (DEC-004) to include the configurable max-amount guard in this sprint. TASK-006 added to sprint 1 (2 pts); all three original tasks kept (Plan 1). Budget now at the 10-pt cap."
+      budget_impact: "+2 pts (8 → 10, at cap)"
   alerts: []
 
 risks:
@@ -59,5 +70,9 @@ risks:
     likelihood: medium
     mitigation: "Define metric / target / tolerable threshold at REQS; pair the timing check with a deterministic structural assertion (single-pass computation); measure in a real browser if jsdom proves inadequate."
 
+  - description: "Sprint budget is at the 10-point cap (Plan 1, DEC-004) with zero headroom; combined with the TASK-002 growth risk above, any single task overrunning its estimate has nowhere to absorb."
+    likelihood: medium
+    mitigation: "Keep task estimates honest during PRODUCE; if a task starts to overrun, surface it early and consider deferring TASK-003 (category summary) — the most deferrable task — rather than compressing quality."
+
 created: "2026-12-02T15:05:31Z"           # ISO 8601
-updated: "2026-12-02T16:41:15Z"           # ISO 8601
+updated: "2026-12-02T20:24:30Z"           # ISO 8601
