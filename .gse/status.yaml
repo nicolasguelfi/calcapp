@@ -79,15 +79,79 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # At each sprint close, /gse:compound Axe 2 summarizes raw observations
 # into condensed trend entries (but does NOT purge them) — this keeps
 # the ledger bounded in size while preserving historical signal.
-workflow_observations: []              # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
+workflow_observations:              # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    observation: "skip — no drift signals (first session)"
+    evidence: "profile_drift_signals{} empty"
+    severity: none
+    timestamp: "2026-12-02T11:11:20Z"
+    sprint: 0
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:go after recovery check"
+    observation: "skip — no prior sprints"
+    evidence: "activity_history empty, no backlog, no plan-summary archives"
+    severity: none
+    timestamp: "2026-12-02T11:11:20Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "skip — no plan.yaml yet"
+    evidence: "no workflow.skipped ledger, no activity sequence"
+    severity: none
+    timestamp: "2026-12-02T11:11:20Z"
+    sprint: 0
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    observation: "skip — no review history"
+    evidence: "no review.md archives, empty backlog"
+    severity: none
+    timestamp: "2026-12-02T11:11:20Z"
+    sprint: 0
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:go after recovery check"
+    observation: "skip — no Gate sequence completed"
+    evidence: "consecutive_acceptances never transitioned"
+    severity: none
+    timestamp: "2026-12-02T11:11:20Z"
+    sprint: 0
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    observation: "skip — no decisions.md yet"
+    evidence: "zero DEC- entries"
+    severity: none
+    timestamp: "2026-12-02T11:11:20Z"
+    sprint: 0
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:go after recovery check"
+    observation: "skip — no session cadence / sprint totals"
+    evidence: "first session, current_sprint: 0"
+    severity: none
+    timestamp: "2026-12-02T11:11:20Z"
+    sprint: 0
+    summarized: false
 
-last_activity: ""                      # e.g., /gse:produce
-last_activity_timestamp: ""            # ISO 8601 timestamp
+last_activity: "/gse:go"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-02T11:11:20Z"   # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []                   # list of { activity, completed_at, sprint, notes }
+activity_history:                   # list of { activity, completed_at, sprint, notes }
+  - activity: /gse:hug
+    completed_at: "2026-12-02T11:11:20Z"
+    sprint: 0
+    notes: "Profile created — beginner, collaborative, chat en, tips on. Project state (.gse/config.yaml, status.yaml, profile.yaml) committed."
+  - activity: /gse:go
+    completed_at: "2026-12-02T11:11:20Z"
+    sprint: 0
+    notes: "Complexity assessment → Full mode. Dependency audit Soft warning (12 dev-tool advisories). Next: LC01 COLLECT."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
