@@ -1,0 +1,19 @@
+# GSE-One Health History
+# Appended by /gse:health (spec §7). Read by /gse:health --trend.
+# One entry per computation; newer entries appended at the end.
+
+entries:
+  - sprint: 0
+    phase: LC01
+    date: "2026-12-02T15:21:57Z"
+    overall: 8.6
+    dimensions:
+      requirements_coverage: null      # N/A — no requirements artefact yet
+      test_pass_rate: 10
+      design_debt: 10
+      review_findings: 10
+      complexity_budget: 10
+      traceability: 0
+      git_hygiene: 10
+      ai_integrity: 10
+    notes: "Project baseline after HUG/GO/COLLECT/ASSESS. Tests 41/41 green; no requirements or traces yet."
