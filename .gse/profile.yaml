@@ -24,7 +24,8 @@ dimensions:                                 # Interview dimensions (12 here + 1 
   decision_involvement: collaborative       # autonomous | collaborative | supervised
   project_domain: web                       # web | api | cli | data | mobile | embedded | library | scientific | other
   team_context: solo                        # solo | pair | small-team | large-team
-  learning_goals: []                        # list of short goal strings
+  learning_goals:                           # list of short goal strings
+    - "Understanding the GSE-One methodology (activities, sprints, artefacts, Gates, traceability)"
   contextual_tips: true                     # enable/disable inline micro-explanations
   emoji: true                               # enable/disable emoji in chat output
 

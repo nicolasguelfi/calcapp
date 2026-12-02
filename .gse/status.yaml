@@ -136,9 +136,65 @@ workflow_observations:              # list of { axis, moment, observation, evide
     timestamp: "2026-12-02T11:11:20Z"
     sprint: 0
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_closure:/gse:collect"
+    observation: "skip — 1 weak signal (user asked for more GSE explanations), consistent with declared beginner profile"
+    evidence: "below drift threshold (3)"
+    severity: none
+    timestamp: "2026-12-02T11:14:40Z"
+    sprint: 0
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_closure:/gse:collect"
+    observation: "skip — no history (sprint 0, no plan.yaml)"
+    evidence: "no completed sprints"
+    severity: none
+    timestamp: "2026-12-02T11:14:40Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_closure:/gse:collect"
+    observation: "skip — no plan.yaml, no activity re-runs"
+    evidence: "existing docs without frontmatter may later surface here"
+    severity: none
+    timestamp: "2026-12-02T11:14:40Z"
+    sprint: 0
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_closure:/gse:collect"
+    observation: "skip — no review/test archives"
+    evidence: "no pass-rate or findings trend"
+    severity: none
+    timestamp: "2026-12-02T11:14:40Z"
+    sprint: 0
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_closure:/gse:collect"
+    observation: "skip — consecutive_acceptances=0, below threshold"
+    evidence: "beginner threshold=3"
+    severity: none
+    timestamp: "2026-12-02T11:14:40Z"
+    sprint: 0
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_closure:/gse:collect"
+    observation: "skip — no methodology-deviation DEC- entries"
+    evidence: "pre-GSE v0.1 history = adoption baseline, not a deviation"
+    severity: none
+    timestamp: "2026-12-02T11:14:40Z"
+    sprint: 0
+    summarized: false
+  - axis: sustainability
+    moment: "activity_closure:/gse:collect"
+    observation: "skip — first session, no cadence data"
+    evidence: "no sprint point totals"
+    severity: none
+    timestamp: "2026-12-02T11:14:40Z"
+    sprint: 0
+    summarized: false
 
-last_activity: "/gse:go"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-02T11:11:20Z"   # ISO 8601 timestamp
+last_activity: "/gse:assess"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-02T13:05:33Z"   # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -152,6 +208,14 @@ activity_history:                   # list of { activity, completed_at, sprint, 
     completed_at: "2026-12-02T11:11:20Z"
     sprint: 0
     notes: "Complexity assessment → Full mode. Dependency audit Soft warning (12 dev-tool advisories). Next: LC01 COLLECT."
+  - activity: /gse:collect
+    completed_at: "2026-12-02T11:14:40Z"
+    sprint: 0
+    notes: "Internal inventory: 42 project files (17 src+test TS/TSX, 6 docs, config/CI/Docker). No sprint artefacts, no learning notes. 3 runtime deps; git main @40 commits, tag v0.1."
+  - activity: /gse:assess
+    completed_at: "2026-12-02T13:05:33Z"
+    sprint: 0
+    notes: "Gap analysis vs v0.1 README goals: 6 covered, 1 partial (traceability artefacts), 1 uncovered (performance at scale), 1 at risk (dev advisories). Seeded 4 candidate tasks (TASK-001..004)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
