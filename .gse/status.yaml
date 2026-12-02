@@ -546,9 +546,65 @@ workflow_observations:              # list of { axis, moment, observation, evide
     timestamp: "2026-12-02T21:12:43Z"
     sprint: 1
     summarized: false
+  - axis: workflow_health
+    moment: "activity_closure:/gse:preview"
+    observation: "advise — PREVIEW ran all its steps and its one deviation (preview_variant: static vs the web-domain default scaffold) is sanctioned with the rationale recorded, so not drift. Recurring small slip: the closure maintenance advances workflow.completed but does not refresh the plan's cursor fields, so coherence.last_evaluated lags — which weakens /gse:audit's coherence check. Agent-side fix, no user decision needed."
+    evidence: "plan.yaml coherence.last_evaluated lagged at 20:24:30Z through the design and preview closures; stale cursors reduce audit fidelity; DESIGN re-baseline advise is closed by DEC-011"
+    severity: low
+    timestamp: "2026-12-02T21:31:56Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "activity_closure:/gse:preview"
+    observation: "advise — natural stopping point of the build phase: this sitting closed three heavy activities back-to-back (REQS → DESIGN → PREVIEW, ~74 min). The next two steps are the build itself (TESTS, then PRODUCE — the heaviest activity). The advise pending since 17:43Z (begin PRODUCE in a fresh session) is now due rather than anticipatory. Consider pausing here and resuming TESTS/PRODUCE fresh; entirely the user's call."
+    evidence: "sitting 20:17Z → 21:31:56Z (third heavy activity); remaining phase is the build; sprint sizing healthy at 9/10"
+    severity: low
+    timestamp: "2026-12-02T21:31:56Z"
+    sprint: 1
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_closure:/gse:preview"
+    observation: "skip — no drift; the user accepted the Inform-tier batch and approved the static preview, consistent with beginner + collaborative + explanation-hungry. Profile conversation belongs at /gse:compound Axe 3."
+    evidence: "profile_drift_signals{} still empty; standing route: candidate recipe (rationale inline, always offer editable proposals)"
+    severity: none
+    timestamp: "2026-12-02T21:31:56Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_closure:/gse:preview"
+    observation: "skip — the one outstanding velocity advise is now closed: DEC-011 re-priced the cycle to 9/10 and returned TASK-003 to the pool, actioning the REQS-closure headroom advise. No new pace data (still 0 consumed)."
+    evidence: "budget total 9, consumed 0, remaining 9; TASK-003 sprint null, status open"
+    severity: none
+    timestamp: "2026-12-02T21:31:56Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_closure:/gse:preview"
+    observation: "skip — single sprint, no archive history. Positive point: the UX pass surfaced 1 HIGH + 2 MEDIUM and folded them straight into the mock-up, carrying only 5 LOW to the build."
+    evidence: "review_findings_open: 0; zero deferred HIGH/MEDIUM from the preview pass"
+    severity: none
+    timestamp: "2026-12-02T21:31:56Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_closure:/gse:preview"
+    observation: "skip — counter far below the beginner warning band; the only acceptances were the surfaced Inform-tier batch and the preview approval."
+    evidence: "consecutive_acceptances=1, pushback_dismissed=0 (beginner threshold=3)"
+    severity: none
+    timestamp: "2026-12-02T21:31:56Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_closure:/gse:preview"
+    observation: "skip — no sanctioned step bypassed; the static preview variant is an allowed choice with recorded rationale and frontmatter capture; activity order design → preview → tests is canonical."
+    evidence: "zero methodology-deviation DEC- entries across DEC-001..011; workflow.skipped[] empty"
+    severity: none
+    timestamp: "2026-12-02T21:31:56Z"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:design"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-02T21:12:43Z"   # ISO 8601 timestamp
+last_activity: "/gse:preview"          # e.g., /gse:produce
+last_activity_timestamp: "2026-12-02T21:31:56Z"   # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -562,6 +618,10 @@ activity_history:                   # list of { activity, completed_at, sprint, 
     completed_at: "2026-12-02T21:12:43Z"
     sprint: 1
     notes: "6 DES + DEC-005..010; OQ-001..004/006 resolved; REQ-002/003/101 amended; security pass folded in (0 HIGH)."
+  - activity: preview
+    completed_at: "2026-12-02T21:31:56Z"
+    sprint: 1
+    notes: "Static wireframe preview approved; UX pass (1 HIGH, 2 MEDIUM folded in); DEC-011 re-baseline applied (9/10)."
   # Reset by /gse:plan --strategic for the new sprint (spec plan.md Step 7).
   # The sprint-0 bootstrap history (hug, go, collect, assess) is archived in
   # .gse/plan.yaml → workflow.completed, and in git history / .gse/decisions.md.

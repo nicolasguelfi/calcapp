@@ -47,12 +47,15 @@ workflow:
     - activity: design
       completed_at: "2026-12-02T21:12:43Z"
       notes: "6 DES + DEC-005..010. Resolved OQ-001..004/006 (edit screen; /settings + calcapp.settings; max required before use; window.confirm; paginate with measurement-derived page size). Amended REQ-002/003/101. Security pass: 0 HIGH, 4 MEDIUM, 4 LOW — all folded into the design. Inform-tier choices accepted."
-  active: preview                         # next activity after DESIGN
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-02T21:31:56Z"
+      notes: "Static wireframe preview approved. UX pass: 1 HIGH + 2 MEDIUM folded into the mock-up (per-row aria-labels; Settings save feedback; pagination end-states); 5 LOW noted for build. Inform-tier choices accepted. Re-baseline (DEC-011) applied: cycle = TASK-002/001/006 at 9/10."
+  active: tests                           # next activity after PREVIEW
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-02T20:24:30Z"
+  last_evaluated: "2026-12-02T21:31:56Z"
   scope_changes:
     - timestamp: "2026-12-02T16:41:15Z"
       trigger: plan-activation
@@ -78,4 +81,4 @@ risks:
     mitigation: "RESOLVED at design closure (DEC-011): TASK-003 (category summary) deferred, TASK-002/TASK-006 re-estimated → cycle now 9/10 with 1 pt headroom. Remaining exposure: only 1 pt of headroom, so keep estimates honest during PRODUCE and surface any overrun early."
 
 created: "2026-12-02T15:05:31Z"           # ISO 8601
-updated: "2026-12-02T21:12:43Z"           # ISO 8601
+updated: "2026-12-02T21:31:56Z"           # ISO 8601
